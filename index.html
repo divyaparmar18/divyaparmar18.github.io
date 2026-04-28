@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Divya Parmar — Senior Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080C12;
+  --bg2:#0E1420;
+  --bg3:#141B28;
+  --border:#1E2A3A;
+  --border2:#253345;
+  --text:#E8EDF5;
+  --muted:#7A8FA8;
+  --accent:#00D4FF;
+  --accent2:#00FF94;
+  --accent3:#FF6B6B;
+  --amber:#FFB84D;
+  --purple:#A78BFA;
+  --card:#0F1720;
+  --card2:#131C28;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(8,12,18,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;font-size:1.2rem;
+  color:var(--accent);letter-spacing:-0.02em;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:.875rem;font-weight:400;letter-spacing:.05em;
+  text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{
+  background:transparent;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  padding:.45rem 1.25rem;
+  border-radius:4px;
+  font-family:'Outfit',sans-serif;
+  font-size:.875rem;
+  cursor:pointer;
+  text-decoration:none;
+  transition:background .2s,color .2s;
+}
+.nav-cta:hover{background:var(--accent);color:var(--bg)}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:8rem 3rem 4rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
+}
+.hero-glow{
+  position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(0,212,255,.08) 0%,transparent 70%);
+  top:-100px;right:-100px;pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(0,255,148,.06) 0%,transparent 70%);
+  bottom:-50px;left:10%;pointer-events:none;
+}
+.hero-content{position:relative;max-width:900px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(0,212,255,.08);
+  border:1px solid rgba(0,212,255,.2);
+  border-radius:100px;
+  padding:.35rem 1rem;
+  font-family:'DM Mono',monospace;
+  font-size:.75rem;color:var(--accent);
+  margin-bottom:1.5rem;
+  letter-spacing:.08em;
+}
+.hero-tag::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--accent2);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+h1.hero-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.8rem,6vw,5.5rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-.03em;
+  margin-bottom:.5rem;
+}
+h1.hero-name span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title{
+  font-size:1.15rem;color:var(--muted);
+  font-weight:400;margin-bottom:1.5rem;
+  font-family:'DM Mono',monospace;
+}
+.hero-title strong{color:var(--text)}
+.hero-summary{
+  font-size:1.05rem;max-width:640px;
+  color:var(--muted);line-height:1.8;
+  margin-bottom:2.5rem;
+}
+.hero-summary strong{color:var(--accent2)}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),#0099CC);
+  color:#000;font-weight:600;
+  padding:.75rem 1.75rem;border-radius:6px;
+  text-decoration:none;font-size:.95rem;
+  transition:transform .2s,box-shadow .2s;
+  font-family:'Outfit',sans-serif;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,.3)}
+.btn-secondary{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border2);
+  padding:.75rem 1.75rem;border-radius:6px;
+  text-decoration:none;font-size:.95rem;
+  transition:border-color .2s,color .2s;
+  font-family:'Outfit',sans-serif;
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{
+  display:flex;gap:2.5rem;flex-wrap:wrap;
+  padding-top:2.5rem;
+  border-top:1px solid var(--border);
+}
+.stat-item{}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:2rem;font-weight:800;
+  color:var(--accent);line-height:1;
+  margin-bottom:.25rem;
+}
+.stat-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* SECTIONS */
+section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
+.section-tag{
+  font-family:'DM Mono',monospace;font-size:.75rem;
+  color:var(--accent);letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:.75rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.section-tag::before{content:'//';opacity:.5}
+h2.section-title{
+  font-family:'Syne',sans-serif;font-size:2.2rem;
+  font-weight:700;line-height:1.15;letter-spacing:-.02em;
+  margin-bottom:3rem;
+}
+h2.section-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.skill-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.5rem;
+  transition:border-color .3s,transform .3s;
+}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.skill-card-icon{
+  width:40px;height:40px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1rem;font-size:1.25rem;
+}
+.skill-card h3{
+  font-family:'Syne',sans-serif;font-size:1rem;
+  font-weight:600;margin-bottom:.75rem;
+  color:var(--text);
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{
+  font-family:'DM Mono',monospace;font-size:.7rem;
+  padding:.25rem .6rem;border-radius:4px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border2);
+  color:var(--muted);
+  transition:all .2s;
+}
+.skill-card:hover .tag{border-color:rgba(0,212,255,.3);color:var(--text)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:0}
+.exp-item{
+  display:grid;grid-template-columns:200px 1fr;
+  gap:2rem;
+  padding:2.5rem 0;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.exp-item::before{
+  content:'';
+  position:absolute;left:197px;top:3rem;bottom:0;
+  width:1px;background:var(--border);
+}
+.exp-item:last-child{border-bottom:none}
+.exp-meta{}
+.exp-date{
+  font-family:'DM Mono',monospace;font-size:.75rem;
+  color:var(--muted);margin-bottom:.5rem;
+}
+.exp-location{font-size:.8rem;color:var(--muted)}
+.exp-right{}
+.exp-company{
+  font-family:'Syne',sans-serif;font-size:.85rem;
+  font-weight:600;color:var(--accent);
+  letter-spacing:.05em;text-transform:uppercase;
+  margin-bottom:.25rem;
+}
+.exp-role{
+  font-family:'Syne',sans-serif;font-size:1.3rem;
+  font-weight:700;margin-bottom:.75rem;color:var(--text);
+}
+.exp-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.stack-tag{
+  font-family:'DM Mono',monospace;font-size:.7rem;
+  padding:.2rem .55rem;border-radius:4px;
+  background:rgba(0,212,255,.06);
+  border:1px solid rgba(0,212,255,.15);
+  color:var(--accent);
+}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.exp-bullets li{
+  font-size:.95rem;color:var(--muted);line-height:1.65;
+  padding-left:1.25rem;position:relative;
+}
+.exp-bullets li::before{
+  content:'▸';position:absolute;left:0;
+  color:var(--accent2);font-size:.75rem;top:.2rem;
+}
+.exp-bullets li strong{color:var(--accent2)}
+
+/* IMPACT NUMBERS */
+#impact{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+#impact>div{max-width:1100px;margin:0 auto;padding:5rem 3rem}
+.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+.impact-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;padding:1.75rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+  transition:border-color .3s;
+}
+.impact-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,255,.04),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.impact-card:hover{border-color:var(--accent)}
+.impact-card:hover::before{opacity:1}
+.impact-num{
+  font-family:'Syne',sans-serif;font-size:2.5rem;
+  font-weight:800;line-height:1;
+  color:var(--accent);margin-bottom:.5rem;
+}
+.impact-desc{font-size:.875rem;color:var(--muted);line-height:1.5}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem}
+.project-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.75rem;
+  display:flex;flex-direction:column;
+  transition:border-color .3s,transform .3s;
+}
+.project-card:hover{border-color:var(--accent2);transform:translateY(-3px)}
+.project-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.project-icon{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.project-links{display:flex;gap:.5rem}
+.project-link{
+  width:32px;height:32px;border-radius:6px;
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;font-size:.8rem;
+  transition:border-color .2s,color .2s;
+}
+.project-link:hover{border-color:var(--accent2);color:var(--accent2)}
+.project-name{
+  font-family:'Syne',sans-serif;font-size:1.1rem;
+  font-weight:700;margin-bottom:.5rem;
+}
+.project-desc{font-size:.9rem;color:var(--muted);line-height:1.6;flex:1;margin-bottom:1rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+.project-badge{
+  font-family:'DM Mono',monospace;font-size:.68rem;
+  padding:.2rem .55rem;border-radius:4px;
+  background:rgba(0,255,148,.06);
+  border:1px solid rgba(0,255,148,.15);
+  color:var(--accent2);
+}
+
+/* CONTACT */
+#contact{text-align:center}
+.contact-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:3.5rem;
+  max-width:600px;margin:0 auto;
+  position:relative;overflow:hidden;
+}
+.contact-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,255,.05),rgba(0,255,148,.03));
+}
+.contact-card>*{position:relative}
+.contact-title{
+  font-family:'Syne',sans-serif;font-size:1.8rem;
+  font-weight:700;margin-bottom:.75rem;
+}
+.contact-sub{color:var(--muted);margin-bottom:2rem;font-size:.95rem}
+.contact-links{display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem}
+.contact-item{
+  display:flex;align-items:center;justify-content:center;gap:.75rem;
+  color:var(--muted);font-size:.95rem;text-decoration:none;
+  transition:color .2s;
+}
+.contact-item:hover{color:var(--accent)}
+.contact-item svg{width:16px;height:16px;opacity:.6}
+.open-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(0,255,148,.08);
+  border:1px solid rgba(0,255,148,.25);
+  border-radius:100px;
+  padding:.4rem 1rem;font-size:.8rem;
+  color:var(--accent2);
+  font-family:'DM Mono',monospace;
+}
+.open-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:2rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  color:var(--muted);font-size:.8rem;
+}
+.footer-mono{font-family:'DM Mono',monospace}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  section,#impact>div{padding:4rem 1.5rem}
+  #hero{padding:7rem 1.5rem 3rem}
+  .exp-item{grid-template-columns:1fr;gap:1rem}
+  .exp-item::before{display:none}
+  footer{flex-direction:column;gap:.5rem;text-align:center;padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">dp.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:diparmar1017@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="max-width:none;padding-top:0">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Remote Opportunities</div>
+    <h1 class="hero-name">Divya<br/><span>Parmar</span></h1>
+    <p class="hero-title">
+      <strong>Senior Backend Engineer</strong> · Node.js · NestJS · TypeScript · AWS · Kafka
+    </p>
+    <p class="hero-summary">
+      7+ years building <strong>high-scale, event-driven microservices</strong> and serverless systems across fintech, govtech, and Web3.
+      Passionate about distributed system design, GenAI pipelines, and engineering that performs at production scale.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:diparmar1017@gmail.com" class="btn-primary">Get in Touch</a>
+      <a href="https://github.com/divyaparmar18" class="btn-secondary" target="_blank">GitHub →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">20M+</div>
+        <div class="stat-label">Records Processed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30%</div>
+        <div class="stat-label">Latency Cut</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Data Integrity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Technical skills</div>
+  <h2 class="section-title">What I <em>Build With</em></h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(0,212,255,.08)">⚡</div>
+      <h3>Core Languages</h3>
+      <div class="skill-tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">JavaScript (ES2022+)</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(0,255,148,.08)">🏗️</div>
+      <h3>Frameworks & APIs</h3>
+      <div class="skill-tags">
+        <span class="tag">NestJS</span>
+        <span class="tag">Express.js</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">GraphQL</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(255,184,77,.08)">☁️</div>
+      <h3>Cloud & Infrastructure</h3>
+      <div class="skill-tags">
+        <span class="tag">AWS Lambda</span>
+        <span class="tag">API Gateway</span>
+        <span class="tag">DynamoDB</span>
+        <span class="tag">S3</span>
+        <span class="tag">SQS</span>
+        <span class="tag">EC2</span>
+        <span class="tag">Cognito</span>
+        <span class="tag">CloudWatch</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Terraform</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(167,139,250,.08)">🗄️</div>
+      <h3>Databases</h3>
+      <div class="skill-tags">
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Redis</span>
+        <span class="tag">DynamoDB</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">InfluxDB</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(255,107,107,.08)">📨</div>
+      <h3>Messaging & Architecture</h3>
+      <div class="skill-tags">
+        <span class="tag">Apache Kafka</span>
+        <span class="tag">RabbitMQ</span>
+        <span class="tag">WebSockets</span>
+        <span class="tag">Event-Driven</span>
+        <span class="tag">Microservices</span>
+        <span class="tag">Serverless</span>
+        <span class="tag">DDD</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(0,255,148,.08)">🤖</div>
+      <h3>AI / GenAI</h3>
+      <div class="skill-tags">
+        <span class="tag">LLM Integration</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">OpenAI API</span>
+        <span class="tag">GenAI Pipelines</span>
+        <span class="tag">Data Pipelines</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(0,212,255,.08)">🔧</div>
+      <h3>DevOps & Tooling</h3>
+      <div class="skill-tags">
+        <span class="tag">CI/CD</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">Datadog</span>
+        <span class="tag">Observability</span>
+        <span class="tag">IaC</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon" style="background:rgba(255,184,77,.08)">🎯</div>
+      <h3>Specialisations</h3>
+      <div class="skill-tags">
+        <span class="tag">High Availability</span>
+        <span class="tag">System Design</span>
+        <span class="tag">Zero-Downtime Migrations</span>
+        <span class="tag">Distributed Systems</span>
+        <span class="tag">Performance Tuning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<div id="impact">
+  <div>
+    <div style="text-align:center;margin-bottom:3rem">
+      <div class="section-tag" style="justify-content:center">Impact by the numbers</div>
+      <h2 class="section-title" style="margin-bottom:0">Engineering that <em>Moves Metrics</em></h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <div class="impact-num">20M+</div>
+        <div class="impact-desc">FPDS procurement records streamed with zero-downtime, fault-tolerant pipelines</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-num">30%</div>
+        <div class="impact-desc">Trade processing latency reduction via Kafka consumer + Lambda concurrency optimisation</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-num">5M+</div>
+        <div class="impact-desc">Federal contracts ingested with sub-second API response under peak concurrent load</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-num">40%</div>
+        <div class="impact-desc">Improved downstream data reliability with GenAI-powered address extraction (300K+ records)</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-num">100K+</div>
+        <div class="impact-desc">Missed records recovered via AI-assisted backfill pipelines with strict deduplication</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-num">100%</div>
+        <div class="impact-desc">Data integrity maintained through MySQL → PostgreSQL production migration at scale</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Career timeline</div>
+  <h2 class="section-title">Where I've <em>Worked</em></h2>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Sep 2024 – Present</div>
+        <div class="exp-location">Remote</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-company">Katalusis Information Services</div>
+        <div class="exp-role">Senior Software Engineer</div>
+        <div class="exp-stack">
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">NestJS</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">MongoDB</span>
+          <span class="stack-tag">AWS Lambda</span>
+          <span class="stack-tag">LLM / GenAI</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Engineered <strong>GenAI-powered address extraction</strong> using prompt-engineered LLM pipelines (NestJS + Node.js) parsing unstructured procurement text across <strong>300K+ records</strong> — improved data reliability by 40%.</li>
+          <li>Architected high-throughput MongoDB aggregation pipelines with <strong>streaming cursor-based batch processing</strong> across 20M+ FPDS procurement records; zero-downtime, fault-tolerant design.</li>
+          <li>Built scalable Node.js/TypeScript APIs ingesting <strong>5M+ federal contracts</strong>, sustaining sub-second response times under peak concurrent load.</li>
+          <li>Designed AI-assisted backfill pipelines recovering <strong>100K+ missed records</strong> with strict deduplication — achieving 100% production data integrity.</li>
+          <li>Implemented rule-based validation pipelines scanning <strong>2M+ records</strong> for anomalies, producing analytics-ready datasets for downstream consumers.</li>
+          <li>Mentored junior engineers, established NestJS architecture standards, and improved team velocity across sprint cycles.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">May 2023 – Sep 2024</div>
+        <div class="exp-location">Remote</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-company">Rishabh Software</div>
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-stack">
+          <span class="stack-tag">NestJS</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">AWS Lambda</span>
+          <span class="stack-tag">Step Functions</span>
+          <span class="stack-tag">Apache Kafka</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">Microservices</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Reduced trade processing latency by <strong>30%</strong> by optimising Kafka consumer parallelism and AWS Lambda concurrency on mission-critical financial event pipelines.</li>
+          <li>Designed and shipped <strong>serverless trade lifecycle system</strong> using AWS Lambda + Step Functions + NestJS, owning end-to-end workflows: validation, risk assessment, execution, and settlement.</li>
+          <li>Architected <strong>fault-tolerant event-driven microservices</strong> for high-volume trade creation and settlement, enabling horizontal scalability under sustained peak financial load.</li>
+          <li>Led <strong>zero-downtime MySQL → PostgreSQL migration</strong> at production scale with 100% data integrity and zero business disruption.</li>
+          <li>Designed RESTful and event-driven NestJS APIs using clean architecture across <strong>10+ microservices</strong> in regulated financial workflows.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Jul 2019 – May 2023</div>
+        <div class="exp-location">Remote</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-company">Risertechub</div>
+        <div class="exp-role">Backend Engineer</div>
+        <div class="exp-stack">
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Redis</span>
+          <span class="stack-tag">WebSockets</span>
+          <span class="stack-tag">Apache Kafka</span>
+          <span class="stack-tag">InfluxDB</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Built <strong>real-time cryptocurrency price aggregation</strong> platform integrating CoinMarketCap, CoinGecko, and Binance APIs — processing live market data across <strong>100+ digital assets</strong> at scale.</li>
+          <li>Engineered <strong>P2P trading engine</strong> with order book management and trade matching logic, achieving sub-second order execution for peer-to-peer crypto transactions.</li>
+          <li>Reduced API latency under high concurrency via <strong>Redis-based caching</strong> and WebSocket streaming for live bid/ask price feeds.</li>
+          <li>Architected <strong>InfluxDB time-series pipeline</strong> for historical crypto price data, underpinning scalable trading, wallet, and payment microservices.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Jul 2018 – Feb 2019</div>
+        <div class="exp-location">Bengaluru</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-company">Thoughtworks</div>
+        <div class="exp-role">Software Developer Intern</div>
+        <div class="exp-stack">
+          <span class="stack-tag">Backend APIs</span>
+          <span class="stack-tag">Database Optimisation</span>
+          <span class="stack-tag">Agile</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Contributed to backend API design, database optimisation, and automated testing within an <strong>agile, globally distributed engineering team</strong> at one of India's top engineering consultancies.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">Featured work</div>
+  <h2 class="section-title">Projects & <em>Systems Built</em></h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(0,212,255,.1)">🧠</div>
+        <div class="project-links">
+          <a href="https://github.com/divyaparmar18" class="project-link" target="_blank">↗</a>
+        </div>
+      </div>
+      <div class="project-name">GenAI Procurement Data Pipeline</div>
+      <div class="project-desc">LLM-powered address extraction service parsing unstructured procurement text across 300K+ FPDS records. Prompt-engineered NestJS pipeline with 40% improvement in downstream data reliability.</div>
+      <div class="project-tags">
+        <span class="project-badge">NestJS</span>
+        <span class="project-badge">OpenAI API</span>
+        <span class="project-badge">MongoDB</span>
+        <span class="project-badge">AWS Lambda</span>
+        <span class="project-badge">TypeScript</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(0,255,148,.1)">📈</div>
+        <div class="project-links">
+          <a href="https://github.com/divyaparmar18" class="project-link" target="_blank">↗</a>
+        </div>
+      </div>
+      <div class="project-name">Serverless Trade Lifecycle System</div>
+      <div class="project-desc">End-to-end serverless financial trading system on AWS Lambda + Step Functions. Handles validation, risk assessment, execution, and settlement with 30% latency reduction via Kafka optimisation.</div>
+      <div class="project-tags">
+        <span class="project-badge">AWS Lambda</span>
+        <span class="project-badge">Step Functions</span>
+        <span class="project-badge">Kafka</span>
+        <span class="project-badge">NestJS</span>
+        <span class="project-badge">PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(255,184,77,.1)">💱</div>
+        <div class="project-links">
+          <a href="https://github.com/divyaparmar18" class="project-link" target="_blank">↗</a>
+        </div>
+      </div>
+      <div class="project-name">Crypto Price Aggregation Platform</div>
+      <div class="project-desc">Real-time cryptocurrency price aggregation integrating CoinMarketCap, CoinGecko, and Binance APIs. Processes live market data across 100+ digital assets with WebSocket streaming and Redis caching.</div>
+      <div class="project-tags">
+        <span class="project-badge">Node.js</span>
+        <span class="project-badge">WebSockets</span>
+        <span class="project-badge">Redis</span>
+        <span class="project-badge">Kafka</span>
+        <span class="project-badge">InfluxDB</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(167,139,250,.1)">🔄</div>
+        <div class="project-links">
+          <a href="https://github.com/divyaparmar18" class="project-link" target="_blank">↗</a>
+        </div>
+      </div>
+      <div class="project-name">P2P Crypto Trading Engine</div>
+      <div class="project-desc">High-performance peer-to-peer trading engine with order book management and trade matching logic. Sub-second order execution backed by InfluxDB time-series historical data pipeline.</div>
+      <div class="project-tags">
+        <span class="project-badge">Node.js</span>
+        <span class="project-badge">TypeScript</span>
+        <span class="project-badge">InfluxDB</span>
+        <span class="project-badge">Redis</span>
+        <span class="project-badge">WebSockets</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(255,107,107,.1)">🔀</div>
+        <div class="project-links">
+          <a href="https://github.com/divyaparmar18" class="project-link" target="_blank">↗</a>
+        </div>
+      </div>
+      <div class="project-name">Zero-Downtime DB Migration</div>
+      <div class="project-desc">Production-scale MySQL to PostgreSQL migration for regulated financial data. Authored migration and validation scripts ensuring 100% data integrity across all records with zero business disruption.</div>
+      <div class="project-tags">
+        <span class="project-badge">PostgreSQL</span>
+        <span class="project-badge">MySQL</span>
+        <span class="project-badge">Migration Scripts</span>
+        <span class="project-badge">NestJS</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(0,212,255,.1)">📊</div>
+        <div class="project-links">
+          <a href="https://github.com/divyaparmar18" class="project-link" target="_blank">↗</a>
+        </div>
+      </div>
+      <div class="project-name">High-Volume Data Validation Pipeline</div>
+      <div class="project-desc">Rule-based validation pipeline scanning 2M+ records for anomalies, producing clean analytics-ready datasets. AI-assisted backfill system recovering 100K+ missed records with strict deduplication.</div>
+      <div class="project-tags">
+        <span class="project-badge">Node.js</span>
+        <span class="project-badge">MongoDB</span>
+        <span class="project-badge">AWS Lambda</span>
+        <span class="project-badge">GenAI</span>
+        <span class="project-badge">TypeScript</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag" style="justify-content:center">Get in touch</div>
+  <h2 class="section-title" style="text-align:center">Let's <em>Work Together</em></h2>
+  <div class="contact-card reveal">
+    <div class="open-badge" style="margin-bottom:1.5rem">Open to remote opportunities</div>
+    <div class="contact-title">Divya Parmar</div>
+    <div class="contact-sub">Senior Backend Engineer · Mumbai / Open to Remote<br/>Specialising in Node.js · NestJS · TypeScript · AWS · Kafka</div>
+    <div class="contact-links">
+      <a href="mailto:diparmar1017@gmail.com" class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        diparmar1017@gmail.com
+      </a>
+      <a href="https://github.com/divyaparmar18" class="contact-item" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        github.com/divyaparmar18
+      </a>
+      <a href="tel:+919272133464" class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91 92721 33464
+      </a>
+    </div>
+    <a href="mailto:diparmar1017@gmail.com" class="btn-primary" style="display:inline-block">Send a Message →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mono">Divya Parmar · Senior Backend Engineer</div>
+  <div>Mumbai, India · Open to Remote · 2025</div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+  });
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
